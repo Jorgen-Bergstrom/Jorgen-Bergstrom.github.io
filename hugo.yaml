@@ -35,6 +35,11 @@ params:
     # The theme emits a Safari pinned-tab <link> when this is set, but no
     # safari-pinned-tab.svg exists; leaving it empty suppresses the dead link.
     iconColor: ""
+  # Cloudflare Web Analytics token (cookieless, no consent banner needed).
+  # This is the token from the dashboard's JS-snippet, not a secret: it is
+  # rendered into the HTML of every page by layouts/partials/head/link.html.
+  # Remove/clear it to disable analytics.
+  cloudflareAnalyticsToken: "95644883fbf24a8ca2a70b90864098c6"
   defaultTheme: "light" # ["auto", "light", "dark"]
   dateFormat: "2006-01-02"
   title: "Polymer Mechanics and Machine Learning"

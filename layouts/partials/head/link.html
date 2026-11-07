@@ -79,3 +79,9 @@
     border-bottom-color: rgba(255, 255, 255, .08);
   }
 </style>
+
+{{- /* Cloudflare Web Analytics: cookieless visit counting. Token lives in
+       hugo.yaml > params.cloudflareAnalyticsToken; clear it to disable. */ -}}
+{{- with site.Params.cloudflareAnalyticsToken -}}
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "{{ . }}"}'></script><!-- End Cloudflare Web Analytics -->
+{{- end -}}
