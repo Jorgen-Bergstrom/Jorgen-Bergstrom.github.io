@@ -2,7 +2,7 @@
 date: '2026-10-07T00:00:00-04:00'
 draft: false
 title: 'Benchmarking Local LLMs on MMLU: What 14,042 Questions Taught Me'
-description: "I ran eight local GGUF models against the full MMLU test set — 14,042 questions across 57 subjects — on a single consumer GPU. Here is the harness, the method, and the results."
+description: "I ran nine local GGUF models against the full MMLU test set — 14,042 questions across 57 subjects — on a single consumer GPU. Here is the harness, the method, and the results."
 author: 'Jorgen Bergstrom'
 bluesky: true
 bluesky_image: /mmlu_local_llms_cover.webp
@@ -163,6 +163,7 @@ with **zero failures**.
 |---|---:|---:|---:|
 | qwen3.6-35B-A3B | **84.1%** | 84.9% | 11813 / 14042 |
 | qwen3.5-35B-A3B | **83.8%** | 84.5% | 11772 / 14042 |
+| qwen4-35B-A3B | 82.5% | 83.0% | 11584 / 14042 |
 | qwen3.8-27B-IQ3_S | 80.8% | 81.8% | 11342 / 14042 |
 | qwen3.8-27B-IQ3_XXS | 79.3% | 81.1% | 11130 / 14042 |
 | qwen3.5-9B | 79.0% | 80.1% | 11096 / 14042 |
@@ -176,9 +177,13 @@ levels.*
 
 ### What I take away
 
-- **The Qwen family dominates.** Six of eight models clear 76%, and the top two
+- **The Qwen family dominates.** Seven of nine models clear 76%, and the top two
   (both 35B-A3B Mixture-of-Experts) sit within 0.3 points of each other at
   ~84%. That gap is noise, not a real ranking.
+- **Newer does not automatically mean higher here.** The newest model in the
+  table, `qwen4-35B-A3B`, scored 82.5% — about 1.3–1.6 points below the two
+  previous Qwen 35B-A3B models. That may reflect that its gains are concentrated
+  in areas this one-token, non-reasoning test does not exercise.
 - **Small doesn't mean weak.** `qwen3.5-9B` scores 79.0% — it beats the 30B
   `qwen3-coder` and all but matches the 27B `qwen3.8-XXS` (79.3%), despite
   being a fraction of the size.
@@ -227,9 +232,11 @@ content: "A"
 
 So the honest framing is: **the table above measures each model's ability to
 answer directly, in one shot, with no deliberation.** It's a fair and fully
-reproducible comparison - but it is *not* a measure of reasoning ability, and
-it's likely that thinking-capable models would score higher (or, occasionally,
-worse through overthinking) in a reasoning-enabled mode. The `qwen3-coder`
+reproducible comparison - but it is *not* a measure of reasoning ability. In
+particular, the newest model in the table, `qwen4-35B-A3B`, supports thinking
+and was run with `--reasoning off` so that it was compared on the same footing
+as the others. In a reasoning-enabled mode it's likely that thinking-capable
+models would score higher (or, occasionally, worse through overthinking). The `qwen3-coder`
 model, notably, has no thinking mode at all, so a reasoning benchmark could
 shift the ranking.
 
