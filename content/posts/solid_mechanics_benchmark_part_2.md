@@ -9,6 +9,7 @@ tags: ["LLM", "Benchmarking", "Reasoning", "Mechanics", "llama.cpp"]
 categories: ["Local LLM"]
 bluesky: true
 bluesky_image: /solid_mechanics_benchmark_part_2_cover.webp
+images: ["/solid_mechanics_benchmark_part_2_cover.png"]
 draft: false
 ---
 
