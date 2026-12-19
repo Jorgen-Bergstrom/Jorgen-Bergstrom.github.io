@@ -9,3 +9,4 @@ mmlu_local_llms
 solid_mechanics_benchmark_part_1
 solid_mechanics_benchmark_part_2
 solid_mechanics_benchmark_part_3
+tool_calling_agent_from_scratch
